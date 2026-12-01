@@ -36,6 +36,18 @@ variable "subnetwork_name" {
   type = string
 }
 
+variable "create_psa" {
+  type        = bool
+  description = "Create a Private Services Access connection on the new network. Needed for private IP Cloud SQL."
+  default     = true
+}
+
+variable "psa_deletion_policy" {
+  type        = string
+  description = "Passed to the gcp-network module. See its psa_deletion_policy variable."
+  default     = "ABANDON"
+}
+
 variable "subnetwork_cidr" {
   type    = string
   default = "10.128.0.0/20"

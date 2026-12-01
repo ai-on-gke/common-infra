@@ -50,11 +50,12 @@ data "google_compute_subnetwork" "subnetwork" {
 }
 
 module "custom-network" {
-  source       = "../modules/gcp-network"
-  count        = var.create_network ? 1 : 0
-  project_id   = var.project_id
-  network_name = var.network_name
-  create_psa   = true
+  source              = "../modules/gcp-network"
+  count               = var.create_network ? 1 : 0
+  project_id          = var.project_id
+  network_name        = var.network_name
+  create_psa          = var.create_psa
+  psa_deletion_policy = var.psa_deletion_policy
 
   subnets = [
     {

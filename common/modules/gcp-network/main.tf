@@ -98,7 +98,6 @@ resource "google_service_networking_connection" "private_service_access" {
   network                 = google_compute_network.network.self_link
   service                 = "servicenetworking.googleapis.com"
   reserved_peering_ranges = [google_compute_global_address.google-managed-services-range[0].name]
-  # This will enable a successful terraform destroy when destroying CloudSQL instances
-  deletion_policy = "ABANDON"
-  depends_on      = [google_compute_network.network]
+  deletion_policy         = var.psa_deletion_policy
+  depends_on              = [google_compute_network.network]
 }
