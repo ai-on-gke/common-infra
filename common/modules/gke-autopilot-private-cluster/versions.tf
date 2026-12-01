@@ -19,6 +19,8 @@ terraform {
     }
     google-beta = {
       source = "hashicorp/google-beta"
+      # 5.44.x and 5.45.x send node_pool_defaults kubelet config, which GKE rejects on Autopilot.
+      version = ">= 5.40.0, != 5.44.0, != 5.44.1, != 5.44.2, != 5.45.0, != 5.45.1, != 5.45.2"
     }
   }
 }
