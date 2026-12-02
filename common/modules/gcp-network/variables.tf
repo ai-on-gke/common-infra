@@ -79,3 +79,13 @@ variable "create_psa" {
   description = "Enable PSA for the network"
   default     = true
 }
+
+variable "psa_deletion_policy" {
+  type        = string
+  description = "What destroy does with the PSA connection. ABANDON drops it from state only and leaves it orphaned once the network is deleted. DELETE deletes it, and destroy fails while producer services such as Cloud SQL still hold it (up to 4 days after the instance is deleted)."
+  default     = "ABANDON"
+  validation {
+    condition     = contains(["ABANDON", "DELETE"], var.psa_deletion_policy)
+    error_message = "psa_deletion_policy must be ABANDON or DELETE."
+  }
+}
